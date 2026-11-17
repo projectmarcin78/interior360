@@ -28,36 +28,539 @@
 .partner-link img{display:block;width:100%;height:auto}
 .partner-banner>img{position:absolute;left:0;bottom:0}
 @media(max-width:700px){.partner-banner{margin-top:18px;padding:0 5%}}
+.portfolio-pin{display:block}.portfolio-pin:focus-visible .picture img{filter:none}.portfolio-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:28px 0 0}
 </style></head><body><div class="site-chrome"><header><a class="wordmark" href="#interior360" aria-label="interior360">interior<span>360</span><span class="brand-dot">.</span></a><nav aria-label="Główna nawigacja"><a class="navitem active" data-tab="interior360" href="#interior360">interior360</a><a class="navitem" data-tab="youtube" href="#youtube">Mirella i Marcin <small>| Para w remont</small></a><a class="navitem" data-tab="konsultacje" data-label="consultations" href="konsultacje/">KONSULTACJE</a></nav><div class="lang" aria-label="Language"><button class="active" data-lang="pl">PL</button><span>/</span><button data-lang="en">EN</button></div></header><div class="contact-band"><div class="contact-inner" id="contactBar"></div></div></div><aside class="partner-banner" id="affiliateBanner" aria-label="Kave Home"><a class="partner-link" href="https://kavehome.com/pl/pl/?utm_affaid=interior360&amp;utm_affbid=ae183608" target="_top" rel="sponsored" aria-label="Kave Home — odkryj nową kolekcję"><img src="https://kavehome.postaffiliatepro.com/accounts/default1/banners/ae183608" alt="" title="" width="728" height="90" /></a><img style="border:0" src="https://affiliates.kavehome.com/scripts/8wu4x3hiky?utm_affaid=interior360&amp;utm_affbid=ae183608" width="1" height="1" alt="" /></aside><main id="main"></main><footer><div>© interior360 <span id="year"></span></div><div class="socials"><a href="https://www.youtube.com/c/MirellaiMarcin/videos" target="_blank" rel="noopener">YouTube ↗</a><a href="https://www.facebook.com/mirellaimarcin" target="_blank" rel="noopener noreferrer">Facebook ↗</a><a href="https://www.instagram.com/mirellaimarcin/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://pl.pinterest.com/MirellaiMarcin/" target="_blank" rel="noopener noreferrer">Pinterest ↗</a><a href="https://player.pl/programy-online/para-w-remont-odcinki,15271" target="_blank" rel="noopener">Para w remont · Player ↗</a></div></footer><a id="wa" class="wa" target="_blank" rel="noopener" aria-label="WhatsApp — Marcin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.7 7.5L3 20.5l1.4-4.7a8.5 8.5 0 1 1 16.1-4.2Z"/><path d="M8 7.5c.6-.5 1.2 1.6 1.4 2s-.6.9-.6 1.2c.5 1.2 1.4 2.1 2.6 2.7.5.2.9-.8 1.3-.8s2.3 1 2.3 1.4c0 .9-.9 1.7-1.8 1.7-2.6 0-6.6-3.5-6.7-6.1 0-.9.4-1.8 1.5-2.1Z"/></svg><span id="waLabel">Napisz na WhatsApp</span></a><dialog id="detail"><button class="close" aria-label="Zamknij">×</button><div id="detailContent"></div></dialog><div id="toast" class="toast" hidden role="status"></div><script>
 // Add verified personal booking and explanatory video URLs here when available.
 const CONFIG={phone:'48603760320',phoneLabel:'+48 603 760 320',channel:'https://www.youtube.com/c/MirellaiMarcin/videos',bookingUrl:'',consultationVideoUrl:''};
 const SITE_BASE=new URL(document.body.dataset.base||'./',location.href),CONSULTATION_URL=new URL('konsultacje/',SITE_BASE).href;
-const photo=(id,w=1000)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
-const images=['photo-1600210492486-724fe5c67fb0','photo-1600607687920-4e2a09cf159d','photo-1600566753086-00f18fb6b3ea','photo-1600210492493-0946911123ea','photo-1616486338812-3dadae4b4ace','photo-1600607687939-ce8a6c25118c','photo-1616486029423-aaa4789e8c9a','photo-1615874959474-d609969a20ed','photo-1616486029423-aaa4789e8c9a'];
-const projects=[{id:'naturalnie',title:['Naturalnie, po swojemu','Naturally yours'],cat:'domy',type:['Dom · ciepły minimalizm','House · warm minimalism'],photos:[0,3,4]},{id:'swiatlo',title:['Przestrzeń pełna światła','A space full of light'],cat:'mieszkania',type:['Mieszkanie · spokojne kolory','Apartment · soft colours'],photos:[1,5,0]},{id:'detale',title:['Wszystko tkwi w detalach','It’s all in the details'],cat:'metamorfozy',type:['Metamorfoza · nowe spojrzenie','Makeover · a fresh perspective'],photos:[2,4,5]},{id:'miejski',title:['Miejski azyl','An urban retreat'],cat:'mieszkania',type:['Mieszkanie · codzienny komfort','Apartment · everyday comfort'],photos:[3,0,1]},{id:'blisko',title:['Blisko natury','Close to nature'],cat:'domy',type:['Dom · naturalne materiały','House · natural materials'],photos:[4,2,0]},{id:'mniej',title:['Mniej znaczy więcej','Less is more'],cat:'metamorfozy',type:['Metamorfoza · harmonia i światło','Makeover · harmony and light'],photos:[5,1,3]}];
-for(let i=projects.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[projects[i],projects[j]]=[projects[j],projects[i]]}
+const projects=[
+  {
+    "id": "413275703314501607",
+    "title": [
+      "Salon z różowymi sofami",
+      "A living room with pink sofas"
+    ],
+    "type": [
+      "Salon",
+      "Living room"
+    ],
+    "image": "https://i.pinimg.com/564x/d2/fa/ae/d2faaebab5748bb67390e43d687497eb.jpg"
+  },
+  {
+    "id": "413275703305238687",
+    "title": [
+      "Otwarta kuchnia z betonem i drewnem",
+      "An open kitchen with concrete and wood"
+    ],
+    "type": [
+      "Kuchnia",
+      "Kitchen"
+    ],
+    "image": "https://i.pinimg.com/564x/0a/df/e9/0adfe921da7776574b3d1776ec11aea7.jpg"
+  },
+  {
+    "id": "413275703320540345",
+    "title": [
+      "Sypialnia w neutralnych barwach",
+      "A bedroom in neutral tones"
+    ],
+    "type": [
+      "Sypialnia",
+      "Bedroom"
+    ],
+    "image": "https://i.pinimg.com/564x/8e/48/13/8e4813ae1c9cfa04d28ad77429c57135.jpg"
+  },
+  {
+    "id": "413275703304388083",
+    "title": [
+      "Pokój z hamakiem i ścianką wspinaczkową",
+      "A room with a hammock and climbing wall"
+    ],
+    "type": [
+      "Pokój dziecięcy",
+      "Children’s room"
+    ],
+    "image": "https://i.pinimg.com/564x/60/5c/7e/605c7eae0febb7165967a036b7aa25ba.jpg"
+  },
+  {
+    "id": "413275703332567036",
+    "title": [
+      "Łazienka w kolorze morskiej zieleni",
+      "A sea-green bathroom"
+    ],
+    "type": [
+      "Łazienka",
+      "Bathroom"
+    ],
+    "image": "https://i.pinimg.com/564x/77/53/4d/77534d8176844bd60957cbff49f23417.jpg"
+  },
+  {
+    "id": "413275703332567116",
+    "title": [
+      "Przytulny wiatrołap w stylu angielskim",
+      "A cosy English-style entryway"
+    ],
+    "type": [
+      "Wiatrołap",
+      "Entryway"
+    ],
+    "image": "https://i.pinimg.com/564x/47/4d/9c/474d9ceadb9e2d21d309eae2a3020348.jpg"
+  },
+  {
+    "id": "413275703305227523",
+    "title": [
+      "Królewska sypialnia z programu Para w remont",
+      "A regal bedroom from Para w remont"
+    ],
+    "type": [
+      "Sypialnia",
+      "Bedroom"
+    ],
+    "image": "https://i.pinimg.com/564x/43/9f/e9/439fe92817e65776f62b16d2649f8574.jpg"
+  },
+  {
+    "id": "413275703305227656",
+    "title": [
+      "Kuchnia Lady of the House",
+      "Lady of the House kitchen"
+    ],
+    "type": [
+      "Kuchnia",
+      "Kitchen"
+    ],
+    "image": "https://i.pinimg.com/564x/5c/63/6b/5c636b8a4bbecb393432265a2de65896.jpg"
+  },
+  {
+    "id": "413275703311544625",
+    "title": [
+      "Pokój sześciolatka pod skosami",
+      "An attic room for a six-year-old"
+    ],
+    "type": [
+      "Pokój dziecięcy",
+      "Children’s room"
+    ],
+    "image": "https://i.pinimg.com/564x/6f/aa/9c/6faa9cc8364a447d1fa857eeaac4d3c3.jpg"
+  },
+  {
+    "id": "413275703305227444",
+    "title": [
+      "Pokój gościnny pełen roślin",
+      "A guest room full of plants"
+    ],
+    "type": [
+      "Wizualizacja",
+      "Visualisation"
+    ],
+    "image": "https://i.pinimg.com/564x/4e/60/5a/4e605aa4b1d96a666fd49e7fd71be03c.jpg"
+  },
+  {
+    "id": "413275703304309798",
+    "title": [
+      "Salon z przeszkloną przegrodą",
+      "A living room with a glazed partition"
+    ],
+    "type": [
+      "Salon",
+      "Living room"
+    ],
+    "image": "https://i.pinimg.com/564x/c7/46/fc/c746fcd7786e307a0915d89e8201d6cb.jpg"
+  },
+  {
+    "id": "413275703305239799",
+    "title": [
+      "Łazienka z okrągłymi lustrami",
+      "A bathroom with round mirrors"
+    ],
+    "type": [
+      "Wizualizacja",
+      "Visualisation"
+    ],
+    "image": "https://i.pinimg.com/564x/61/38/4f/61384f7e040bf1817f30abde47e395d9.jpg"
+  },
+  {
+    "id": "413275703304391003",
+    "title": [
+      "Sztuczne okno w pokoju dziecięcym",
+      "An artificial window in a children’s room"
+    ],
+    "type": [
+      "Pokój dziecięcy",
+      "Children’s room"
+    ],
+    "image": "https://i.pinimg.com/564x/00/85/32/0085323475fa94d279a03fa709fb0826.jpg"
+  },
+  {
+    "id": "413275703304388276",
+    "title": [
+      "Przestrzeń do nauki i zabawy",
+      "A space to study and play"
+    ],
+    "type": [
+      "Pokój dziecięcy",
+      "Children’s room"
+    ],
+    "image": "https://i.pinimg.com/564x/1d/6d/dd/1d6ddd05cac0d54e7191d6533f877124.jpg"
+  },
+  {
+    "id": "413275703304388017",
+    "title": [
+      "Wspólny pokój z łóżkiem piętrowym",
+      "A shared room with a bunk bed"
+    ],
+    "type": [
+      "Pokój dziecięcy",
+      "Children’s room"
+    ],
+    "image": "https://i.pinimg.com/564x/bf/a9/e1/bfa9e199d1d2c8162e309c6a15958fb4.jpg"
+  },
+  {
+    "id": "413275703304388137",
+    "title": [
+      "Słoneczny pokój dziecięcy",
+      "A sunny children’s room"
+    ],
+    "type": [
+      "Pokój dziecięcy",
+      "Children’s room"
+    ],
+    "image": "https://i.pinimg.com/564x/8d/19/01/8d1901a9da40310397620a4b91ffd708.jpg"
+  },
+  {
+    "id": "413275703304426189",
+    "title": [
+      "Ażurowa osłona grzejnika",
+      "A decorative radiator cover"
+    ],
+    "type": [
+      "Pokój dziecięcy",
+      "Children’s room"
+    ],
+    "image": "https://i.pinimg.com/564x/40/96/c0/4096c0c58fc701b02ec52aded3b965bd.jpg"
+  },
+  {
+    "id": "413275703304387883",
+    "title": [
+      "Pokój dla dwojga dzieci",
+      "A room for two children"
+    ],
+    "type": [
+      "Pokój dziecięcy",
+      "Children’s room"
+    ],
+    "image": "https://i.pinimg.com/564x/66/e7/5e/66e75ed867c7c49e060d336e2aab342e.jpg"
+  },
+  {
+    "id": "413275703305227550",
+    "title": [
+      "Sypialnia z toaletką",
+      "A bedroom with a dressing table"
+    ],
+    "type": [
+      "Sypialnia",
+      "Bedroom"
+    ],
+    "image": "https://i.pinimg.com/564x/4d/71/e1/4d71e12b97a41ce8e322306ef89582c3.jpg"
+  },
+  {
+    "id": "413275703315266021",
+    "title": [
+      "Lampa UFO",
+      "UFO lamp"
+    ],
+    "type": [
+      "Oświetlenie",
+      "Lighting"
+    ],
+    "image": "https://i.pinimg.com/564x/7b/65/e1/7b65e17041a4c9b3849a546abb3d9a97.jpg"
+  },
+  {
+    "id": "413275703311544542",
+    "title": [
+      "Zielona sypialnia z baldachimem",
+      "A green canopy bedroom"
+    ],
+    "type": [
+      "Sypialnia",
+      "Bedroom"
+    ],
+    "image": "https://i.pinimg.com/564x/25/92/c5/2592c5792e5c0d776bda53d8ad44456a.jpg"
+  },
+  {
+    "id": "413275703309857002",
+    "title": [
+      "Lampa do pokoju dziecięcego",
+      "A children’s room lamp"
+    ],
+    "type": [
+      "Zrób to sam",
+      "DIY"
+    ],
+    "image": "https://i.pinimg.com/564x/cf/bd/67/cfbd6744f360e6d09c248ded4f8aa241.jpg"
+  },
+  {
+    "id": "413275703308495795",
+    "title": [
+      "Toaletka w sypialni z belkami",
+      "A dressing table in a beamed bedroom"
+    ],
+    "type": [
+      "Sypialnia",
+      "Bedroom"
+    ],
+    "image": "https://i.pinimg.com/564x/fa/b9/74/fab974a5ac3893de823aca47b0ef8bfe.jpg"
+  },
+  {
+    "id": "413275703308495827",
+    "title": [
+      "Drewniane belki w sypialni",
+      "Timber beams in a bedroom"
+    ],
+    "type": [
+      "Sypialnia",
+      "Bedroom"
+    ],
+    "image": "https://i.pinimg.com/564x/e2/6e/a1/e26ea1189c8f0b05b400ff8d6303f44c.jpg"
+  },
+  {
+    "id": "413275703306240700",
+    "title": [
+      "Minimalistyczna kuchnia z betonem",
+      "A minimalist kitchen with concrete"
+    ],
+    "type": [
+      "Kuchnia",
+      "Kitchen"
+    ],
+    "image": "https://i.pinimg.com/564x/55/d9/1f/55d91f6ccfd6af8bf60b8f242895f1fe.jpg"
+  },
+  {
+    "id": "413275703305239857",
+    "title": [
+      "Kuchnia z drewnianą podłogą",
+      "A kitchen with a timber floor"
+    ],
+    "type": [
+      "Kuchnia",
+      "Kitchen"
+    ],
+    "image": "https://i.pinimg.com/564x/cb/25/18/cb251877ef392edc707b82ed1cdc1ac1.jpg"
+  },
+  {
+    "id": "413275703306240626",
+    "title": [
+      "Jasna łazienka z wanną",
+      "A light bathroom with a bathtub"
+    ],
+    "type": [
+      "Łazienka",
+      "Bathroom"
+    ],
+    "image": "https://i.pinimg.com/564x/3d/1a/3b/3d1a3b1bc046567fc4f4e9f8737eedd3.jpg"
+  },
+  {
+    "id": "413275703305239534",
+    "title": [
+      "Loftowy kącik z luksferami",
+      "A loft-style nook with glass blocks"
+    ],
+    "type": [
+      "Sypialnia",
+      "Bedroom"
+    ],
+    "image": "https://i.pinimg.com/564x/41/b5/11/41b5112eb43809cac0a69b626f31cc44.jpg"
+  },
+  {
+    "id": "413275703305239556",
+    "title": [
+      "Łazienka z zielonym akcentem",
+      "A bathroom with a green accent"
+    ],
+    "type": [
+      "Łazienka",
+      "Bathroom"
+    ],
+    "image": "https://i.pinimg.com/564x/7e/6e/d8/7e6ed88ff77c2a61b9008b823127024a.jpg"
+  },
+  {
+    "id": "413275703305239674",
+    "title": [
+      "Łazienka z przeszklonym prysznicem",
+      "A bathroom with a glass shower"
+    ],
+    "type": [
+      "Łazienka",
+      "Bathroom"
+    ],
+    "image": "https://i.pinimg.com/564x/72/c9/d2/72c9d2df27a0f87d466042e6e6aa1df9.jpg"
+  },
+  {
+    "id": "413275703305227539",
+    "title": [
+      "Granatowa sypialnia z tapicerowanym zagłówkiem",
+      "A navy bedroom with an upholstered headboard"
+    ],
+    "type": [
+      "Sypialnia",
+      "Bedroom"
+    ],
+    "image": "https://i.pinimg.com/564x/4a/1f/42/4a1f42a15ef0ff852fd78e5d2337e008.jpg"
+  },
+  {
+    "id": "413275703305227603",
+    "title": [
+      "Mała kuchnia z lustrzanymi frontami",
+      "A small kitchen with mirrored cabinets"
+    ],
+    "type": [
+      "Kuchnia",
+      "Kitchen"
+    ],
+    "image": "https://i.pinimg.com/564x/a3/86/77/a3867722b2ac7739664183d097d6a0db.jpg"
+  },
+  {
+    "id": "413275703305059467",
+    "title": [
+      "Mała sypialnia z dużym łóżkiem",
+      "A small bedroom with a large bed"
+    ],
+    "type": [
+      "Sypialnia",
+      "Bedroom"
+    ],
+    "image": "https://i.pinimg.com/564x/84/d6/de/84d6de8301be59b9b4474935a4f7b0af.jpg"
+  },
+  {
+    "id": "413275703304309928",
+    "title": [
+      "Salon ze ścianą telewizyjną",
+      "A living room with a TV wall"
+    ],
+    "type": [
+      "Salon",
+      "Living room"
+    ],
+    "image": "https://i.pinimg.com/564x/74/9b/35/749b35173a357c2064dc7f0f249d22d1.jpg"
+  },
+  {
+    "id": "413275703291864197",
+    "title": [
+      "Jasna kuchnia z frontami na wysoki połysk",
+      "A light kitchen with high-gloss fronts"
+    ],
+    "type": [
+      "Wizualizacja",
+      "Visualisation"
+    ],
+    "image": "https://i.pinimg.com/564x/9c/27/52/9c2752120611ab636e294e1c20db2f14.jpg"
+  },
+  {
+    "id": "413275703304309866",
+    "title": [
+      "Salon, jadalnia i kuchnia",
+      "Living, dining and kitchen space"
+    ],
+    "type": [
+      "Salon",
+      "Living room"
+    ],
+    "image": "https://i.pinimg.com/564x/b4/40/c1/b440c1969f619c453ec807b21cb3fbd4.jpg"
+  },
+  {
+    "id": "413275703308495803",
+    "title": [
+      "Kącik wypoczynkowy w sypialni",
+      "A seating nook in the bedroom"
+    ],
+    "type": [
+      "Sypialnia",
+      "Bedroom"
+    ],
+    "image": "https://i.pinimg.com/564x/41/35/38/4135383aee184b450fbaab94ff4928cf.jpg"
+  },
+  {
+    "id": "413275703305239782",
+    "title": [
+      "Czarno-biała łazienka",
+      "A black-and-white bathroom"
+    ],
+    "type": [
+      "Łazienka",
+      "Bathroom"
+    ],
+    "image": "https://i.pinimg.com/564x/1a/08/51/1a08517602236115c496b8d23f9b1876.jpg"
+  },
+  {
+    "id": "413275703305059505",
+    "title": [
+      "Sypialnia z galerią na ścianie",
+      "A bedroom with a gallery wall"
+    ],
+    "type": [
+      "Sypialnia",
+      "Bedroom"
+    ],
+    "image": "https://i.pinimg.com/564x/9a/02/5b/9a025be846a56296373398453da49e84.jpg"
+  },
+  {
+    "id": "413275703309546596",
+    "title": [
+      "Rodzinna kuchnia z kremową zabudową",
+      "A family kitchen with cream cabinets"
+    ],
+    "type": [
+      "Kuchnia",
+      "Kitchen"
+    ],
+    "image": "https://i.pinimg.com/564x/a1/d6/b2/a1d6b2ea35e9c183e1800b12cd628d66.jpg"
+  },
+  {
+    "id": "413275703305239626",
+    "title": [
+      "Mała toaleta ze sztukaterią",
+      "A small cloakroom with decorative moulding"
+    ],
+    "type": [
+      "Łazienka",
+      "Bathroom"
+    ],
+    "image": "https://i.pinimg.com/564x/dd/2c/27/dd2c27198e4f5d4e3091810c59dd8b0c.jpg"
+  },
+  {
+    "id": "413275703305239585",
+    "title": [
+      "Łazienka z okrągłym lustrem",
+      "A bathroom with a round mirror"
+    ],
+    "type": [
+      "Łazienka",
+      "Bathroom"
+    ],
+    "image": "https://i.pinimg.com/564x/c7/30/07/c73007a80699fdff121a1e09a8e5286b.jpg"
+  }
+];
+const PORTFOLIO_PAGE_SIZE=12;
+let portfolioLimit=PORTFOLIO_PAGE_SIZE;
 const videos=[{"id": "0psJ5nwkHmc", "title": "Dom na Sycylii za 15 000 € – ile naprawdę kosztuje jego remont?", "series": "MIRELLA I MARCIN / YOUTUBE", "index": 0}, {"id": "FAmT25SxfSk", "title": "Nie musisz sobie wyobrażać jak będzie wyglądał, sprawdź. #sycylia #mirellaimarcin #beforeandafter", "series": "MIRELLA I MARCIN / YOUTUBE", "index": 1}, {"id": "RP0T1VN5QxQ", "title": "Dwupak domów na Sycylii za 28 000 € | Zobaczcie wizualizacje naszego pomysłu na te wnętrza", "series": "MIRELLA I MARCIN / YOUTUBE", "index": 2}, {"id": "Q9h0U405eiI", "title": "Dom we Włoszech za 25 000 euro — czy zmieszczą się w szóstkę?", "series": "MIRELLA I MARCIN / YOUTUBE", "index": 3}, {"id": "lLEVZ3HRogo", "title": "Zakochała się w domu we Włoszech za 15 000 €! Czy warto go kupić?", "series": "MIRELLA I MARCIN / YOUTUBE", "index": 4}, {"id": "yw7UMcaW388", "title": "Jak znaleźliśmy nasz dom? Zobacz całą playlistę!", "series": "MIRELLA I MARCIN / YOUTUBE", "index": 5}];
 const videosUpdatedAt="2026-11-10";
-let lang='pl',tab=document.body.dataset.entry||'interior360',query='',slide={},previewTimers=new Map();
+let lang='pl',tab=document.body.dataset.entry||'interior360',previewTimers=new Map();
 const $=s=>document.querySelector(s),L=a=>Array.isArray(a)?a[lang==='pl'?0:1]:a,T=(p,e)=>lang==='pl'?p:e;
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function wa(msg){return `https://wa.me/${CONFIG.phone}?text=${encodeURIComponent(msg)}`}
-function contact(){return `<div class="contact-line"><a href="tel:+${CONFIG.phone}">${CONFIG.phoneLabel}</a><a href="${wa(T('Cześć, piszę ze strony interior360.','Hello, I’m contacting you from interior360.'))}" target="_blank" rel="noopener">WhatsApp ↗</a></div>`}
 function contactBar(){const text=T('Cześć, chciałbym porozmawiać o współpracy z interior360 i kanałem Mirella i Marcin.','Hello, I’d like to discuss a collaboration with interior360 and Mirella i Marcin.');return `<strong class="contact-label">${T('KONTAKT:','CONTACT:')}</strong><a href="tel:+${CONFIG.phone}">${CONFIG.phoneLabel}</a><span class="contact-divider" aria-hidden="true"></span><a href="${wa(T('Cześć, piszę ze strony interior360.','Hello, I’m contacting you from interior360.'))}" target="_blank" rel="noopener">${T('Napisz na WhatsApp','Chat on WhatsApp')} ↗</a><span class="contact-divider" aria-hidden="true"></span><a class="contact-book" href="${CONSULTATION_URL}">${T('Umów konsultację','Book a consultation')} ↗</a><span class="contact-divider" aria-hidden="true"></span><a href="${wa(text)}" target="_blank" rel="noopener">${T('Porozmawiajmy o współpracy','Let’s collaborate')} ↗</a>`}
 function renderAffiliateLabels(){$('#affiliateBanner .partner-link').setAttribute('aria-label',T('Kave Home — odkryj nową kolekcję','Kave Home — explore the new collection'))}
 function render(){document.documentElement.lang=lang;document.body.className=tab==='konsultacje'?'consult-theme':'';document.querySelectorAll('[data-tab]').forEach(x=>{const active=x.dataset.tab===tab;x.classList.toggle('active',active);if(active)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});$('[data-label="consultations"]').textContent=T('KONSULTACJE','CONSULTATIONS');document.querySelectorAll('[data-lang]').forEach(x=>x.classList.toggle('active',x.dataset.lang===lang));$('#contactBar').innerHTML=contactBar();renderAffiliateLabels();$('#waLabel').textContent=T('Napisz na WhatsApp','Chat on WhatsApp');$('#wa').href=wa(T('Cześć, piszę ze strony interior360.','Hello, I’m contacting you from interior360.'));$('#main').innerHTML=tab==='youtube'?youtube():tab==='konsultacje'?consultations():interior();bind()}
-function interior(){return `<div class="toolbar"><div class="gallery-heading"><h1>Portfolio</h1><p>${T('Projektowanie wnętrz i koordynacja remontu.','Interior design and renovation coordination.')}</p></div><span class="hint">${T('Najedź, by odkryć kolory. Kliknij, by zajrzeć do środka.','Hover to reveal the colours. Click to step inside.')}</span></div><section class="grid" aria-label="Portfolio">${projects.map(p=>{const n=slide[p.id]||0;return `<article class="card"><div class="picture" data-project="${p.id}"><img src="${photo(images[p.photos[n]])}" alt="${L(p.title)} — ${T('zdjęcie demonstracyjne','illustrative image')}" ${p===projects[0]?'fetchpriority="high"':'loading="lazy"'}><button class="open-project" data-open="${p.id}" aria-label="${T('Otwórz projekt','Open project')}: ${L(p.title)}"><span class="project-tag">INTERIOR360</span></button><button class="pic-arrow prev" data-slide="${p.id}" data-dir="-1" aria-label="${T('Poprzednie zdjęcie','Previous photo')}">←</button><span class="photo-count">${n+1} / ${p.photos.length}</span><button class="pic-arrow next" data-slide="${p.id}" data-dir="1" aria-label="${T('Następne zdjęcie','Next photo')}">→</button></div><a href="#interior360/${p.id}" class="card-meta"><div><h3>${L(p.title)}</h3><p>${L(p.type)}</p></div><span class="arrow">↗</span></a></article>`}).join('')}</section><p class="demo">${T('MAKIETA / Zdjęcia Unsplash i nazwy projektów są przykładowe.','PROTOTYPE / Unsplash images and project names are illustrative.')}</p>`}
+function interior(){return `<div class="toolbar"><div class="gallery-heading"><h1>Portfolio</h1><p>${T('Projektowanie wnętrz i koordynacja remontu.','Interior design and renovation coordination.')}</p></div><span class="hint">${T('Najedź, by odkryć kolory. Kliknij, by zobaczyć zdjęcie na Pinterest.','Hover to reveal the colours. Click to view the photo on Pinterest.')}</span></div><section class="grid" aria-label="Portfolio">${projects.slice(0,portfolioLimit).map((p,i)=>`<article class="card"><a class="portfolio-pin" href="https://pl.pinterest.com/pin/${p.id}/" target="_blank" rel="noopener"><div class="picture"><img src="${p.image}" alt="" width="564" height="317" decoding="async" ${i===0?'fetchpriority="high"':'loading="lazy"'}><span class="project-tag">INTERIOR360</span></div><div class="card-meta"><div><h3>${escapeHTML(L(p.title))}</h3><p>${escapeHTML(L(p.type))} · Pinterest</p></div><span class="arrow" aria-hidden="true">↗</span></div></a></article>`).join('')}</section><div class="portfolio-actions">${projects.length>portfolioLimit?`<button type="button" class="pill-link" id="morePortfolio">${T('Pokaż więcej','Show more')}</button>`:''}<a class="pill-link" href="https://pl.pinterest.com/MirellaiMarcin/" target="_blank" rel="noopener">${T('Nasz profil na Pinterest','Our Pinterest profile')} ↗</a></div>`}
 function youtube(){return `<div class="toolbar"><div class="gallery-heading"><h1>${T('Najnowsze odcinki','Latest episodes')}</h1></div><a class="pill-link" href="${CONFIG.channel}" target="_blank" rel="noopener">YouTube ↗</a></div><section class="grid" aria-label="YouTube">${videos.map(v=>`<article class="card"><div class="picture" data-video="${v.index}"><img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="${escapeHTML(v.title)}" loading="lazy"><button class="open-project" data-play="${v.index}" aria-label="${T('Odtwórz film','Play video')}: ${escapeHTML(v.title)}"><span class="project-tag">MIRELLA I MARCIN</span></button><span class="play">▶</span></div><a href="https://www.youtube.com/watch?v=${v.id}" class="card-meta" target="_blank" rel="noopener"><div><h3>${escapeHTML(v.title)}</h3><p>${T('Mirella i Marcin · zobacz na YouTube','Mirella i Marcin · watch on YouTube')}</p></div><span class="arrow">↗</span></a></article>`).join('')}</section><p class="demo">${T(`Odcinki z kanału Mirella i Marcin · aktualizacja co tydzień. Ostatnie odświeżenie: ${videosUpdatedAt}. Podgląd po najechaniu: bez dźwięku.`,`Episodes from Mirella i Marcin · updated weekly. Last refreshed: ${videosUpdatedAt}. Hover preview: muted.`)}</p>`}
 function consultations(){const ready=Boolean(CONFIG.bookingUrl);const video=CONFIG.consultationVideoUrl?`<iframe src="${CONFIG.consultationVideoUrl}" title="${T('Mirella wyjaśnia konsultacje online','Mirella explains online consultations')}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`:`<div class="video-placeholder"><div><div class="video-circle" aria-hidden="true">▶</div><strong>${T('Mirella o konsultacjach','Mirella on consultations')}</strong><p>${T('Film w przygotowaniu','Video in preparation')}</p></div></div>`;return `<section class="consult-hero"><div><div class="eyebrow">${T('KONSULTACJE ONLINE Z MIRELLĄ','ONLINE CONSULTATIONS WITH MIRELLA')}</div><h1>${T('POROZMAWIAJMY O TWOIM WNĘTRZU.','LET’S TALK ABOUT YOUR INTERIOR.')}</h1><p class="consult-lead">${T('Masz pomysł na wnętrze, ale nie wiesz, od czego zacząć? A może potrzebujesz drugiego spojrzenia przed zakupami lub remontem? Podczas godzinnego spotkania online z Mirellą uporządkujesz pomysły i omówisz decyzje dotyczące swojego domu.','Have an idea for your interior but don’t know where to start? Or need a second opinion before shopping or renovating? During a one-hour online meeting with Mirella, you can organise your ideas and discuss decisions about your home.')}</p><div class="consult-facts"><span>60 ${T('minut','minutes')}</span><span>500 zł</span><span>${T('Online, z Twojego domu','Online, from your home')}</span></div><div class="consult-actions"><a class="pill-link primary" href="#rezerwacja">${T('Umów konsultację','Book a consultation')} ↗</a><a class="pill-link" href="#film">${T('Jak wygląda spotkanie?','How does it work?')} ↓</a></div><p class="consult-personal">${T('Jeśli potrzebujesz konsultacji osobistej, wymaga ona indywidualnej wyceny uwzględniającej koszty dojazdu.','If you need an in-person consultation, it requires an individual quote that includes travel expenses.')}</p></div><aside class="booking-card" id="rezerwacja"><div class="eyebrow">${T('TWOJA KONSULTACJA','YOUR CONSULTATION')}</div><div class="price">500 zł</div><div class="duration">${T('za 60-minutowe spotkanie online','for a 60-minute online meeting')}</div><h2>${T('Wybierz termin i zarezerwuj spotkanie','Choose a date and book your meeting')}</h2><p>${T('Rezerwacja i płatność online w jednym miejscu.','Booking and online payment in one place.')}</p>${ready?`<a class="pill-link primary" href="${CONFIG.bookingUrl}" target="_blank" rel="noopener">${T('Wybierz termin i zapłać','Choose a date and pay')} ↗</a>`:`<button class="pill-link" disabled>${T('Rezerwacja i płatność online — wkrótce','Online booking and payment — coming soon')}</button><p class="booking-note">${T('Do czasu uruchomienia kalendarza zapytaj o termin na WhatsApp.','Until the calendar is available, ask about a date on WhatsApp.')}</p>`}<a class="pill-link ${ready?'':'primary'}" href="${wa(T('Cześć, chcę umówić godzinne spotkanie online z Mirellą za 500 zł. Proszę o dostępne terminy. ','Hello, I’d like to book a one-hour online consultation with Mirella for PLN 500. Please let me know the available dates. ')+CONSULTATION_URL)}" target="_blank" rel="noopener">${T('Zapytaj o termin na WhatsApp','Ask about a date on WhatsApp')} ↗</a></aside></section><section class="consult-topics"><article class="topic"><h3>${T('Układ i codzienna wygoda','Layout and everyday comfort')}</h3><p>${T('Porozmawiajmy o funkcji pomieszczeń, ustawieniu mebli i tym, jak dopasować przestrzeń do domowników.','Discuss room functions, furniture layouts and adapting your space to the people who live there.')}</p></article><article class="topic"><h3>${T('Kolory, materiały, światło','Colours, materials and light')}</h3><p>${T('Omówimy Twoje inspiracje, paletę kolorów, oświetlenie i pomysły na wyposażenie.','Explore your inspirations, colour palette, lighting and furnishing ideas.')}</p></article><article class="topic"><h3>${T('Decyzje przed remontem','Decisions before renovating')}</h3><p>${T('Przyjrzymy się Twoim pytaniom i priorytetom, aby łatwiej ustalić, od czego zacząć i co zrobić dalej.','Look at your questions and priorities to work out where to start and which steps to take next.')}</p></article></section><section class="video-section" id="film">${video}<div class="video-copy"><h2 class="section-title">${T('Zobacz, jak wygląda konsultacja','See how a consultation works')}</h2><p>${T('Mirella opowie, jak przygotować się do spotkania, z jakimi pytaniami warto przyjść i jak wspólnie pracujemy nad Twoim wnętrzem.','Mirella will explain how to prepare for a meeting, which questions to bring and how we work together on your interior.')}</p><details><summary>${T('Co znajdzie się w filmie?','What will the video cover?')}</summary><p>${T('Krótka prezentacja Mirelli, przykładowe pytania o układ, kolory i wyposażenie, pokaz rozmowy na podstawie zdjęć lub rzutu oraz wyjaśnienie rezerwacji 60-minutowego spotkania za 500 zł.','A short introduction to Mirella, example questions about layouts, colours and furnishings, a demonstration using photos or a floor plan, and an explanation of booking a 60-minute meeting for PLN 500.')}</p></details></div></section><section class="steps"><h2 class="section-title">${T('Jak się przygotować?','How to prepare')}</h2><ol><li><strong>${T('Zbierz materiały','Gather your materials')}</strong><p>${T('Przygotuj zdjęcia wnętrza, dostępny rzut lub wymiary oraz kilka inspiracji.','Prepare photos of your interior, an available floor plan or measurements, and a few inspirations.')}</p></li><li><strong>${T('Wybierz najważniejsze pytania','Choose your main questions')}</strong><p>${T('Spisz tematy, które chcesz omówić. Dzięki temu dobrze wykorzystamy wspólną godzinę.','Write down what you want to discuss so we can make the most of our hour together.')}</p></li><li><strong>${T('Spotkajmy się online','Meet online')}</strong><p>${T('Po potwierdzeniu terminu ustalimy szczegóły połączenia. W trakcie rozmowy omówimy pomysły i kolejne kroki.','After confirming the appointment, we’ll agree on connection details. During the meeting, we’ll discuss ideas and next steps.')}</p></li></ol></section>`}
-function bind(){document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>location.hash='interior360/'+b.dataset.open);document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>{const p=projects.find(p=>p.id===b.dataset.slide);slide[p.id]=((slide[p.id]||0)+Number(b.dataset.dir)+p.photos.length)%p.photos.length;render()});document.querySelectorAll('[data-project]').forEach(el=>{let x;el.addEventListener('touchstart',e=>x=e.changedTouches[0].clientX,{passive:true});el.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>45){const p=projects.find(p=>p.id===el.dataset.project);slide[p.id]=((slide[p.id]||0)+(d<0?1:-1)+p.photos.length)%p.photos.length;render()}},{passive:true})});document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>openVideo(Number(b.dataset.play)));document.querySelectorAll('[data-video]').forEach(el=>{el.addEventListener('mouseenter',()=>{if(matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches)return;previewTimers.set(el,setTimeout(()=>{const f=document.createElement('iframe');f.className='video-preview';f.title=T('Podgląd filmu','Video preview');f.src=embed(el.dataset.video,true);f.allow='autoplay; encrypted-media';el.append(f);const label=document.createElement('span');label.className='preview-label';label.textContent=T('BEZ DŹWIĘKU','MUTED');el.append(label)},650))});el.addEventListener('mouseleave',()=>{clearTimeout(previewTimers.get(el));previewTimers.delete(el);el.querySelectorAll('.video-preview,.preview-label').forEach(e=>e.remove())})});}
+function bind(){const more=$('#morePortfolio');if(more)more.onclick=()=>{const firstNew=portfolioLimit;portfolioLimit+=PORTFOLIO_PAGE_SIZE;render();document.querySelectorAll('.portfolio-pin')[firstNew]?.focus()};document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>openVideo(Number(b.dataset.play)));document.querySelectorAll('[data-video]').forEach(el=>{el.addEventListener('mouseenter',()=>{if(matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches)return;previewTimers.set(el,setTimeout(()=>{const f=document.createElement('iframe');f.className='video-preview';f.title=T('Podgląd filmu','Video preview');f.src=embed(el.dataset.video,true);f.allow='autoplay; encrypted-media';el.append(f);const label=document.createElement('span');label.className='preview-label';label.textContent=T('BEZ DŹWIĘKU','MUTED');el.append(label)},650))});el.addEventListener('mouseleave',()=>{clearTimeout(previewTimers.get(el));previewTimers.delete(el);el.querySelectorAll('.video-preview,.preview-label').forEach(e=>e.remove())})});}
 function embed(index,auto=false){return `https://www.youtube-nocookie.com/embed/${videos[Number(index)].id}?autoplay=${auto?1:0}&mute=${auto?1:0}&playsinline=1&controls=${auto?0:1}&start=0${auto?'&end=12&loop=1&playlist='+videos[Number(index)].id:''}`}
 function openVideo(index){$('#detailContent').innerHTML=`<div class="dialog-head"><div class="eyebrow">MIRELLA I MARCIN / YOUTUBE</div><h2>${L(videos[index].title)}</h2><p>${T('Oglądaj tutaj lub przejdź bezpośrednio do filmu na YouTube.','Watch here or open this video directly on YouTube.')}</p><a class="pill-link" href="https://www.youtube.com/watch?v=${videos[index].id}" target="_blank" rel="noopener">YouTube ↗</a></div><div class="dialog-photos"><iframe src="${embed(index)}" title="Mirella i Marcin YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;showModal()}
-function projectDetail(p){$('#detailContent').innerHTML=`<div class="dialog-head"><div class="eyebrow">INTERIOR360 / PORTFOLIO</div><h2>${L(p.title)}</h2><p>${T('Dobry projekt zaczyna się od rozmowy. Projektujemy układ, dobieramy materiały i wyposażenie, a następnie pomagamy przejść przez remont. Chcesz stworzyć podobną przestrzeń? Porozmawiajmy o Twoim domu.','A thoughtful design starts with a conversation. We plan layouts, select materials and furnishings, then help coordinate the renovation. Would you like a space like this? Let’s talk about your home.')}</p>${contact()}<p class="demo">${T('Przykładowa prezentacja projektu — zdjęcia demonstracyjne Unsplash.','Illustrative project presentation — demonstration images from Unsplash.')}</p></div><div class="dialog-photos">${p.photos.map(i=>`<img src="${photo(images[i],1500)}" alt="${L(p.title)} — ${T('przykładowe wnętrze','illustrative interior')}" loading="lazy">`).join('')}</div>`;showModal()}
 function showModal(){if(!$('#detail').open)$('#detail').showModal();document.body.style.overflow='hidden';$('#detail').scrollTop=0}
 function clearModal(){if($('#detail').open)$('#detail').close();$('#detailContent').innerHTML='';document.body.style.overflow=''}
 function closeModal(){clearModal();if(location.hash.includes('/'))location.hash=tab}
 $('#detail .close').onclick=closeModal;$('#detail').addEventListener('cancel',e=>{e.preventDefault();closeModal()});$('#detail').addEventListener('click',e=>{if(e.target===$('#detail')){const r=$('#detail').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal()}});
-function route(){for(const timer of previewTimers.values())clearTimeout(timer);previewTimers.clear();const [part,id]=location.hash.slice(1).split('/');const anchor=part==='rezerwacja'||part==='film';const next=anchor?'konsultacje':['interior360','youtube','konsultacje'].includes(part)?part:(document.body.dataset.entry||'interior360');if(next!==tab){tab=next;query='';window.scrollTo(0,0)}clearModal();render();if(anchor){document.getElementById(part)?.scrollIntoView({block:'start'});return}if(id&&tab==='interior360'){const p=projects.find(p=>p.id===id);if(p)projectDetail(p)}}
+function route(){for(const timer of previewTimers.values())clearTimeout(timer);previewTimers.clear();const [part]=location.hash.slice(1).split('/');const anchor=part==='rezerwacja'||part==='film';const next=anchor?'konsultacje':['interior360','youtube','konsultacje'].includes(part)?part:(document.body.dataset.entry||'interior360');if(next!==tab){tab=next;window.scrollTo(0,0)}clearModal();render();if(anchor){document.getElementById(part)?.scrollIntoView({block:'start'});return}}
 let toastTimer;function toast(t){$('#toast').textContent=t;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,4500)}
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;route()});document.querySelectorAll('[data-social]').forEach(b=>b.onclick=()=>toast(T('Link do profilu '+b.dataset.social+' zostanie uzupełniony.','The '+b.dataset.social+' profile link will be added.')));window.addEventListener('hashchange',route);$('#year').textContent=new Date().getFullYear();route();
 </script></body></html>
