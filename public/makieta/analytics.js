@@ -31,12 +31,12 @@
     settings.textContent=text('Ustawienia prywatności','Privacy settings');
     settings.setAttribute('aria-expanded',String(open));
     panel.hidden=!open;
-    panel.querySelector('[data-consent-title]').textContent=text('Statystyki strony','Website statistics');
-    panel.querySelector('[data-consent-copy]').textContent=text('Za Twoją zgodą użyjemy Google Analytics do pomiaru odwiedzin i kliknięć. Możesz odmówić i nadal korzystać z całej strony. Wybór zapamiętamy przez 180 dni.','With your consent, we use Google Analytics to measure visits and clicks. You can decline and still use the whole site. We remember your choice for 180 days.');
-    panel.querySelector('[data-consent-details]').textContent=text('Więcej informacji','More information');
+    panel.querySelector('[data-consent-title]').textContent=text('Pliki cookie','Cookies');
+    panel.querySelector('[data-consent-copy]').textContent=text('Za Twoją zgodą korzystamy z analitycznych plików cookie Google Analytics, by sprawdzać, co Was interesuje i ulepszać stronę. Ty decydujesz — stronę obejrzysz również bez zgody.','With your permission, we use Google Analytics cookies to understand what interests you and improve our site. The choice is yours — you can browse without accepting.');
+    panel.querySelector('[data-consent-details]').textContent=text('Szczegóły i ustawienia','Details and settings');
     panel.querySelector('[data-consent-info]').textContent=text('Dostawca: Google. Po zgodzie mogą być zapisywane pliki _ga oraz _ga_LE5KPT1PEN (do 180 dni). Nie włączamy funkcji reklamowych. Zgodę możesz wycofać tutaj w każdej chwili; wycofanie usuwa te pliki z tej przeglądarki, ale nie usuwa danych wcześniej wysłanych do Google.','Provider: Google. After consent, _ga and _ga_LE5KPT1PEN cookies may be stored (up to 180 days). Advertising features are disabled. You can withdraw consent here at any time; this deletes these cookies from this browser but does not delete data previously sent to Google.');
-    panel.querySelector('[data-consent-accept]').textContent=text('Zgadzam się na analitykę','Allow analytics');
-    panel.querySelector('[data-consent-decline]').textContent=text('Bez analityki','Continue without analytics');
+    panel.querySelector('[data-consent-accept]').textContent=text('Akceptuję','Accept');
+    panel.querySelector('[data-consent-decline]').textContent=text('Odrzucam','Reject');
   }
   function event(name,params={}) {
     if(choice!=='granted'||!started||window['ga-disable-'+ID])return;
@@ -71,7 +71,7 @@
   }
   panel.querySelector('[data-consent-accept]').addEventListener('click',()=>choose('granted'));
   panel.querySelector('[data-consent-decline]').addEventListener('click',()=>choose('denied'));
-  settings.addEventListener('click',()=>{open=!open;renderConsent();if(open)panel.scrollIntoView({block:'center',behavior:'smooth'});});
+  settings.addEventListener('click',()=>{open=!open;renderConsent();if(open)panel.querySelector('[data-consent-accept]').focus({preventScroll:true});});
   window.addEventListener('interior360:route',e=>{
     state.section=e.detail.section;state.language=e.detail.language;renderConsent();sectionView();
   });
