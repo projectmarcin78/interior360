@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://interior360.pl/sitemap.xml
