@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- Match Zencal booking links to the selected Polish or English website language, including navigation, contact buttons and legacy consultation routes.
+
 ## [2.0.2] - 2026-10-21
 
 ### Changed
