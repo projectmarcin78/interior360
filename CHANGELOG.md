@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- Remember analytics acceptance and rejection in a first-party preference cookie as well as local storage; share the choice between interior360.pl and www, and preserve the original 180-day expiry when migrating existing choices.
 - Match Zencal booking links to the selected Polish or English website language, including navigation, contact buttons and legacy consultation routes.
 
 ## [2.0.2] - 2026-10-21

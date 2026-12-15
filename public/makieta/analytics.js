@@ -11,14 +11,39 @@
   window.dataLayer = window.dataLayer || [];
   function tag(){ window.dataLayer.push(arguments); }
   tag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  function validChoice(record) {
+    const age = record && Date.now() - record.time;
+    return record && ['granted','denied'].includes(record.choice) && Number.isFinite(record.time) && age >= 0 && age < TTL;
+  }
+  function saveCookie(record) {
+    try {
+      const remaining = Math.floor((record.time + TTL - Date.now()) / 1000);
+      if (remaining <= 0) return;
+      // Share the preference between the canonical domain and its www address.
+      const domain = ['interior360.pl','www.interior360.pl'].includes(location.hostname) ? '; Domain=interior360.pl' : '';
+      document.cookie = KEY + '=' + encodeURIComponent(JSON.stringify(record)) + '; Max-Age=' + remaining + '; Path=/; SameSite=Lax' + domain + (location.protocol === 'https:' ? '; Secure' : '');
+    } catch {}
+  }
   function loadChoice() {
     try {
+      const cookie = document.cookie.split(';').map(value=>value.trim()).find(value=>value.startsWith(KEY+'='));
+      const record = cookie && JSON.parse(decodeURIComponent(cookie.slice(KEY.length+1)));
+      if (validChoice(record)) return record.choice;
+    } catch {}
+    try {
       const record = JSON.parse(localStorage.getItem(KEY));
-      if (record && ['granted','denied'].includes(record.choice) && Number.isFinite(record.time) && Date.now()-record.time >= 0 && Date.now()-record.time < TTL) return record.choice;
+      if (validChoice(record)) {
+        saveCookie(record);
+        return record.choice;
+      }
     } catch {}
     return null;
   }
-  function saveChoice(value) { try { localStorage.setItem(KEY,JSON.stringify({choice:value,time:Date.now()})); } catch {} }
+  function saveChoice(value) {
+    const record = {choice:value,time:Date.now()};
+    saveCookie(record);
+    try { localStorage.setItem(KEY,JSON.stringify(record)); } catch {}
+  }
   function cleanCookies() {
     const names = document.cookie.split(';').map(s=>s.trim().split('=')[0]).filter(n=>n==='_ga'||n==='_ga_LE5KPT1PEN');
     const parts=location.hostname.split('.');
@@ -34,7 +59,7 @@
     panel.querySelector('[data-consent-title]').textContent=text('Pliki cookie','Cookies');
     panel.querySelector('[data-consent-copy]').textContent=text('Za Twoją zgodą korzystamy z analitycznych plików cookie Google Analytics, by sprawdzać, co Was interesuje i ulepszać stronę. Ty decydujesz — stronę obejrzysz również bez zgody.','With your permission, we use Google Analytics cookies to understand what interests you and improve our site. The choice is yours — you can browse without accepting.');
     panel.querySelector('[data-consent-details]').textContent=text('Szczegóły i ustawienia','Details and settings');
-    panel.querySelector('[data-consent-info]').textContent=text('Dostawca: Google. Po zgodzie mogą być zapisywane pliki _ga oraz _ga_LE5KPT1PEN (do 180 dni). Nie włączamy funkcji reklamowych. Zgodę możesz wycofać tutaj w każdej chwili; wycofanie usuwa te pliki z tej przeglądarki, ale nie usuwa danych wcześniej wysłanych do Google.','Provider: Google. After consent, _ga and _ga_LE5KPT1PEN cookies may be stored (up to 180 days). Advertising features are disabled. You can withdraw consent here at any time; this deletes these cookies from this browser but does not delete data previously sent to Google.');
+    panel.querySelector('[data-consent-info]').textContent=text('Twój wybór zapamiętujemy do 180 dni. Dostawca: Google. Po zgodzie mogą być zapisywane pliki _ga oraz _ga_LE5KPT1PEN (do 180 dni). Nie włączamy funkcji reklamowych. Zgodę możesz wycofać tutaj w każdej chwili; wycofanie usuwa te pliki z tej przeglądarki, ale nie usuwa danych wcześniej wysłanych do Google.','We remember your choice for up to 180 days. Provider: Google. After consent, _ga and _ga_LE5KPT1PEN cookies may be stored (up to 180 days). Advertising features are disabled. You can withdraw consent here at any time; this deletes these cookies from this browser but does not delete data previously sent to Google.');
     panel.querySelector('[data-consent-accept]').textContent=text('Akceptuję','Accept');
     panel.querySelector('[data-consent-decline]').textContent=text('Odrzucam','Reject');
   }
